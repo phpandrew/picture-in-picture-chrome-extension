@@ -150,6 +150,22 @@
   </section>
 
   <section>
+    <h2>YouTube</h2>
+    <div class="row">
+      <label for="ytQuality">Video quality</label>
+      <select id="ytQuality" style="min-width:200px">
+        <option value="off">Off (YouTube decides)</option>
+        <option value="large">480p</option>
+        <option value="hd720">720p</option>
+        <option value="hd1080">1080p</option>
+        <option value="hd1440">1440p</option>
+        <option value="hd2160">2160p (4K)</option>
+      </select>
+      <div class="help">Set on every YouTube video. If a video doesn't offer it, the next lower quality is used. You can still change quality by hand during a video.</div>
+    </div>
+  </section>
+
+  <section>
     <h2>Automatic PiP on tab switch</h2>
     <div class="row" style="grid-template-columns:1fr">
       <textarea id="sites" spellcheck="false"></textarea>

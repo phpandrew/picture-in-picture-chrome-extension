@@ -12,6 +12,7 @@ const DEFAULTS = {
   windowMode: "floating",
   pipStyle: "controls",
   showVolume: true,
+  ytQuality: "off",
   skipSeconds: 10,
   pipSizeW: 0,
   pipSizeH: 0,
@@ -86,6 +87,7 @@ function fill(s) {
   for (const r of document.querySelectorAll("input[name=mode]")) r.checked = r.value === s.windowMode;
   for (const r of document.querySelectorAll("input[name=style]")) r.checked = r.value === s.pipStyle;
   $("showVolume").checked = !!s.showVolume;
+  $("ytQuality").value = s.ytQuality;
   $("skipSeconds").value = String(s.skipSeconds);
   $("w").value = s.pipSizeW > 0 ? s.pipSizeW : "";
   $("h").value = s.pipSizeH > 0 ? s.pipSizeH : "";
@@ -116,6 +118,7 @@ $("save").addEventListener("click", async () => {
   await chrome.storage.local.set({
     windowMode: mode(),
     showVolume: $("showVolume").checked,
+    ytQuality: $("ytQuality").value,
     skipSeconds: parseInt($("skipSeconds").value, 10) || 10,
     pipStyle: (document.querySelector("input[name=style]:checked") || {}).value || "controls",
     pipSizeW: num($("w").value),
